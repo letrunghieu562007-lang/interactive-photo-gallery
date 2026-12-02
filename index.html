@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Photo Gallery</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/gallery.js" defer></script>
+</head>
+<body>
+    <main>
+        <h1>Interactive Photo Gallery</h1>
+        <p class="instructions">Hover over a thumbnail or use the Tab key to preview a photo.</p>
+
+        <div id="image" aria-live="polite">Hover over an image below to display here.</div>
+
+        <div class="gallery" role="group" aria-label="Photo thumbnails">
+            <img class="preview" src="images/bacon_in_the_woods.jpg"
+                alt="Brown labradoodle sitting near a stream in a wooded setting"
+                tabindex="0" onmouseover="upDate(this)" onmouseout="unDo()"
+                onfocus="upDate(this)" onblur="unDo()">
+            <img class="preview" src="images/bacon_near_the_fort.jpg"
+                alt="Brown labradoodle posing in front of a makeshift fort made of branches"
+                tabindex="0" onmouseover="upDate(this)" onmouseout="unDo()"
+                onfocus="upDate(this)" onblur="unDo()">
+            <img class="preview" src="images/downed_tree.jpg"
+                alt="A downed tree crossing a stream"
+                tabindex="0" onmouseover="upDate(this)" onmouseout="unDo()"
+                onfocus="upDate(this)" onblur="unDo()">
+        </div>
+        <p class="credit">Photos from the Web Design for Everybody course materials by Colleen van Lent.</p>
+    </main>
+</body>
+</html>

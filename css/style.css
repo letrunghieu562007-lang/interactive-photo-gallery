@@ -1,0 +1,99 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px 16px;
+    background-color: #f1f0f4;
+    color: #262333;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+main {
+    max-width: 850px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+h1 {
+    margin: 0 0 10px;
+    font-size: clamp(1.65rem, 4vw, 2.2rem);
+}
+
+.instructions {
+    margin: 0 0 20px;
+    line-height: 1.5;
+}
+
+#image {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 100%;
+    height: clamp(270px, 55vw, 500px);
+    padding: 20px;
+    border: 4px solid #292334;
+    border-radius: 10px;
+    background-color: #584087;
+    background-image: url("");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    color: #ffffff;
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+    font-weight: bold;
+    line-height: 1.5;
+    text-shadow: 0 1px 3px #000, 0 0 5px #000, 0 0 10px #000;
+}
+
+#image::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 110px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+    pointer-events: none;
+    z-index: -1;
+}
+
+#image {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.preview {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 3px solid #292334;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.preview:hover,
+.preview:focus-visible {
+    outline: 3px solid #584087;
+    outline-offset: 3px;
+}
+
+.credit {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #514c60;
+    margin-top: 24px;
+}
+
+@media (max-width: 480px) {
+    .gallery { gap: 10px; }
+    #image { padding: 14px; }
+}
